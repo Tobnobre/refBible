@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@theme {
+  /* 1. Criamos a variável da animação, dizendo a duração e que ela é infinita */
+  --animate-bounce-short: bounce-short 1.5s infinite;
+
+  /* 2. Definimos a física do pulo usando @keyframes */
+  @keyframes bounce-short {
+    0%, 100% {
+      transform: translateY(-5%); /* O pulo original usa -25%. Usamos -5% para um pulo bem menor! */
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;
